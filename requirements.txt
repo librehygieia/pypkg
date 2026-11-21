@@ -1,0 +1,2 @@
+connectrpc==0.13.0
+protobuf==7.36.2

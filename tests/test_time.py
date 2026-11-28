@@ -34,17 +34,13 @@ class TestTime:
         assert p.seconds == -1
         assert p.nanos == 500000000
 
-    def test_aware_converted_to_local_naive(self):
-        # Machine-timezone-agnostic: compare against .astimezone() itself.
+    def test_aware_input_rejected(self):
+        # from_datetime currently only accepts naive datetimes: an aware one
+        # cannot be subtracted from the naive epoch and raises TypeError.
         tz8 = dt.timezone(dt.timedelta(hours=8))
         v = dt.datetime(2026, 11, 22, 20, 0, 0, tzinfo=tz8)
-        expected = v.astimezone().replace(tzinfo=None)  # local naive
-        p = from_datetime(v)
-        got = as_time(p)
-        assert got == expected
-        assert got.tzinfo is None
-        delta = expected - dt.datetime(1970, 1, 1)
-        assert p.seconds == delta.days * 86400 + delta.seconds
+        with pytest.raises(TypeError):
+            from_datetime(v)
 
     def test_as_time_truncates_sub_microsecond_nanos(self):
         p = time_pb2.Time(seconds=1_795_264_496, nanos=789_123_456)

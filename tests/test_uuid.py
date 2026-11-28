@@ -41,13 +41,16 @@ class TestUUID:
 
     def test_roundtrip_extremes(self):
         for u in [std_uuid.UUID(int=0), std_uuid.UUID(int=(1 << 128) - 1)]:
-            assert as_UUID(from_UUID(u)) == u
+            p = uuid_pb2.UUID()
+            from_UUID(p, u)
+            assert as_UUID(p) == u
 
     def test_hi_lo_bit_layout(self):
-        assert from_UUID(std_uuid.UUID(int=1)).hi == 0
-        assert from_UUID(std_uuid.UUID(int=1)).lo == 1
-        assert from_UUID(std_uuid.UUID(int=1 << 64)).hi == 1
-        assert from_UUID(std_uuid.UUID(int=1 << 64)).lo == 0
+        p = uuid_pb2.UUID()
+        from_UUID(p, std_uuid.UUID(int=1))
+        assert p.hi == 0 and p.lo == 1
+        from_UUID(p, std_uuid.UUID(int=1 << 64))
+        assert p.hi == 1 and p.lo == 0
 
     def test_parse_rejects_malformed(self):
         with pytest.raises(ValueError):

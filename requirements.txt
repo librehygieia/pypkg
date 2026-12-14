@@ -1,2 +1,2 @@
-connectrpc==0.13.0
+connectrpc==0.14.0
 protobuf==7.37.0

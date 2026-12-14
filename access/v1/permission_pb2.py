@@ -24,9 +24,10 @@ _sym_db = _symbol_database.Default()
 
 from common.v1 import uuid_pb2 as common_dot_v1_dot_uuid__pb2
 from google.protobuf import struct_pb2 as google_dot_protobuf_dot_struct__pb2
+from tagger import tagger_pb2 as tagger_dot_tagger__pb2
 
 
-DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(b'\n\x1a\x61\x63\x63\x65ss/v1/permission.proto\x12\taccess.v1\x1a\x14\x63ommon/v1/uuid.proto\x1a\x1cgoogle/protobuf/struct.proto\"u\n\nPermission\x12\x1f\n\x02id\x18\x01 \x01(\x0b\x32\x0f.common.v1.UUIDR\x02id\x12\x12\n\x04name\x18\x02 \x01(\tR\x04name\x12\x32\n\x08resource\x18\x03 \x01(\x0b\x32\x16.google.protobuf.ValueR\x08resource*C\n\x06\x45\x66\x66\x65\x63t\x12\x16\n\x12\x45\x46\x46\x45\x43T_UNSPECIFIED\x10\x00\x12\x10\n\x0c\x45\x46\x46\x45\x43T_ALLOW\x10\x01\x12\x0f\n\x0b\x45\x46\x46\x45\x43T_DENY\x10\x02\x42\x65\n\rcom.access.v1B\x0fPermissionProtoP\x01\xa2\x02\x03\x41XX\xaa\x02\tAccess.V1\xca\x02\tAccess\\V1\xe2\x02\x15\x41\x63\x63\x65ss\\V1\\GPBMetadata\xea\x02\nAccess::V1b\x06proto3')
+DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(b'\n\x1a\x61\x63\x63\x65ss/v1/permission.proto\x12\taccess.v1\x1a\x14\x63ommon/v1/uuid.proto\x1a\x1cgoogle/protobuf/struct.proto\x1a\x13tagger/tagger.proto\"\xa2\x01\n\nPermission\x12\x35\n\x02id\x18\x01 \x01(\x0b\x32\x0f.common.v1.UUIDB\x14\x9a\x84\x9e\x03\x0f\x62un:\"type:uuid\"R\x02id\x12\x12\n\x04name\x18\x02 \x01(\tR\x04name\x12I\n\x08resource\x18\x03 \x01(\x0b\x32\x16.google.protobuf.ValueB\x15\x9a\x84\x9e\x03\x10\x62un:\"type:jsonb\"R\x08resource*C\n\x06\x45\x66\x66\x65\x63t\x12\x16\n\x12\x45\x46\x46\x45\x43T_UNSPECIFIED\x10\x00\x12\x10\n\x0c\x45\x46\x46\x45\x43T_ALLOW\x10\x01\x12\x0f\n\x0b\x45\x46\x46\x45\x43T_DENY\x10\x02\x42\x65\n\rcom.access.v1B\x0fPermissionProtoP\x01\xa2\x02\x03\x41XX\xaa\x02\tAccess.V1\xca\x02\tAccess\\V1\xe2\x02\x15\x41\x63\x63\x65ss\\V1\\GPBMetadata\xea\x02\nAccess::V1b\x06proto3')
 
 _globals = globals()
 _builder.BuildMessageAndEnumDescriptors(DESCRIPTOR, _globals)
@@ -34,8 +35,12 @@ _builder.BuildTopDescriptorsAndMessages(DESCRIPTOR, 'access.v1.permission_pb2', 
 if not _descriptor._USE_C_DESCRIPTORS:
   _globals['DESCRIPTOR']._loaded_options = None
   _globals['DESCRIPTOR']._serialized_options = b'\n\rcom.access.v1B\017PermissionProtoP\001\242\002\003AXX\252\002\tAccess.V1\312\002\tAccess\\V1\342\002\025Access\\V1\\GPBMetadata\352\002\nAccess::V1'
-  _globals['_EFFECT']._serialized_start=212
-  _globals['_EFFECT']._serialized_end=279
-  _globals['_PERMISSION']._serialized_start=93
-  _globals['_PERMISSION']._serialized_end=210
+  _globals['_PERMISSION'].fields_by_name['id']._loaded_options = None
+  _globals['_PERMISSION'].fields_by_name['id']._serialized_options = b'\232\204\236\003\017bun:\"type:uuid\"'
+  _globals['_PERMISSION'].fields_by_name['resource']._loaded_options = None
+  _globals['_PERMISSION'].fields_by_name['resource']._serialized_options = b'\232\204\236\003\020bun:\"type:jsonb\"'
+  _globals['_EFFECT']._serialized_start=279
+  _globals['_EFFECT']._serialized_end=346
+  _globals['_PERMISSION']._serialized_start=115
+  _globals['_PERMISSION']._serialized_end=277
 # @@protoc_insertion_point(module_scope)

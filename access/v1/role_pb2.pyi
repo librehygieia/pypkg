@@ -1,4 +1,5 @@
 from common.v1 import uuid_pb2 as _uuid_pb2
+from tagger import tagger_pb2 as _tagger_pb2
 from google.protobuf.internal import containers as _containers
 from google.protobuf import descriptor as _descriptor
 from google.protobuf import message as _message

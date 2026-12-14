@@ -25,9 +25,10 @@ _sym_db = _symbol_database.Default()
 from common.v1 import time_pb2 as common_dot_v1_dot_time__pb2
 from common.v1 import uuid_pb2 as common_dot_v1_dot_uuid__pb2
 from google.protobuf import struct_pb2 as google_dot_protobuf_dot_struct__pb2
+from tagger import tagger_pb2 as tagger_dot_tagger__pb2
 
 
-DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(b'\n\x12user/v1/user.proto\x12\x07user.v1\x1a\x14\x63ommon/v1/time.proto\x1a\x14\x63ommon/v1/uuid.proto\x1a\x1cgoogle/protobuf/struct.proto\"\xdf\x01\n\x04User\x12\x1f\n\x02id\x18\x01 \x01(\x0b\x32\x0f.common.v1.UUIDR\x02id\x12\x12\n\x04name\x18\x02 \x01(\tR\x04name\x12.\n\ncreated_at\x18\x03 \x01(\x0b\x32\x0f.common.v1.TimeR\tcreatedAt\x12.\n\nupdated_at\x18\x04 \x01(\x0b\x32\x0f.common.v1.TimeR\tupdatedAt\x12\x33\n\ndeleted_at\x18\x05 \x01(\x0b\x32\x0f.common.v1.TimeH\x00R\tdeletedAt\x88\x01\x01\x42\r\n\x0b_deleted_at\"\xf3\x01\n\x0eUserCredential\x12(\n\x07user_id\x18\x01 \x01(\x0b\x32\x0f.common.v1.UUIDR\x06userId\x12+\n\x04type\x18\x02 \x01(\x0e\x32\x17.user.v1.CredentialTypeR\x04type\x12*\n\x04\x64\x61ta\x18\x03 \x01(\x0b\x32\x16.google.protobuf.ValueR\x04\x64\x61ta\x12.\n\ncreated_at\x18\x04 \x01(\x0b\x32\x0f.common.v1.TimeR\tcreatedAt\x12.\n\nupdated_at\x18\x05 \x01(\x0b\x32\x0f.common.v1.TimeR\tupdatedAt\"q\n\nUserDetail\x12!\n\x04user\x18\x01 \x01(\x0b\x32\r.user.v1.UserR\x04user\x12@\n\x0fuser_credential\x18\x02 \x03(\x0b\x32\x17.user.v1.UserCredentialR\x0euserCredential*O\n\x0e\x43redentialType\x12\x1f\n\x1b\x43REDENTIAL_TYPE_UNSPECIFIED\x10\x00\x12\x1c\n\x18\x43REDENTIAL_TYPE_PASSWORD\x10\x01\x42U\n\x0b\x63om.user.v1B\tUserProtoP\x01\xa2\x02\x03UXX\xaa\x02\x07User.V1\xca\x02\x07User\\V1\xe2\x02\x13User\\V1\\GPBMetadata\xea\x02\x08User::V1b\x06proto3')
+DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(b'\n\x12user/v1/user.proto\x12\x07user.v1\x1a\x14\x63ommon/v1/time.proto\x1a\x14\x63ommon/v1/uuid.proto\x1a\x1cgoogle/protobuf/struct.proto\x1a\x13tagger/tagger.proto\"\xe4\x02\n\x04User\x12\x38\n\x02id\x18\x01 \x01(\x0b\x32\x0f.common.v1.UUIDB\x17\x9a\x84\x9e\x03\x12\x62un:\"type:uuid,pk\"R\x02id\x12\x12\n\x04name\x18\x02 \x01(\tR\x04name\x12K\n\ncreated_at\x18\x03 \x01(\x0b\x32\x0f.common.v1.TimeB\x1b\x9a\x84\x9e\x03\x16\x62un:\"type:timestamptz\"R\tcreatedAt\x12K\n\nupdated_at\x18\x04 \x01(\x0b\x32\x0f.common.v1.TimeB\x1b\x9a\x84\x9e\x03\x16\x62un:\"type:timestamptz\"R\tupdatedAt\x12\x65\n\ndeleted_at\x18\x05 \x01(\x0b\x32\x0f.common.v1.TimeB0\x9a\x84\x9e\x03+bun:\"type:timestamptz,soft_delete,nullzero\"H\x00R\tdeletedAt\x88\x01\x01\x42\r\n\x0b_deleted_at\"\xa0\x02\n\x0eUserCredential\x12>\n\x07user_id\x18\x01 \x01(\x0b\x32\x0f.common.v1.UUIDB\x14\x9a\x84\x9e\x03\x0f\x62un:\"type:uuid\"R\x06userId\x12+\n\x04type\x18\x02 \x01(\x0e\x32\x17.user.v1.CredentialTypeR\x04type\x12\x41\n\x04\x64\x61ta\x18\x03 \x01(\x0b\x32\x16.google.protobuf.ValueB\x15\x9a\x84\x9e\x03\x10\x62un:\"type:jsonb\"R\x04\x64\x61ta\x12.\n\ncreated_at\x18\x04 \x01(\x0b\x32\x0f.common.v1.TimeR\tcreatedAt\x12.\n\nupdated_at\x18\x05 \x01(\x0b\x32\x0f.common.v1.TimeR\tupdatedAt\"q\n\nUserDetail\x12!\n\x04user\x18\x01 \x01(\x0b\x32\r.user.v1.UserR\x04user\x12@\n\x0fuser_credential\x18\x02 \x03(\x0b\x32\x17.user.v1.UserCredentialR\x0euserCredential*O\n\x0e\x43redentialType\x12\x1f\n\x1b\x43REDENTIAL_TYPE_UNSPECIFIED\x10\x00\x12\x1c\n\x18\x43REDENTIAL_TYPE_PASSWORD\x10\x01\x42U\n\x0b\x63om.user.v1B\tUserProtoP\x01\xa2\x02\x03UXX\xaa\x02\x07User.V1\xca\x02\x07User\\V1\xe2\x02\x13User\\V1\\GPBMetadata\xea\x02\x08User::V1b\x06proto3')
 
 _globals = globals()
 _builder.BuildMessageAndEnumDescriptors(DESCRIPTOR, _globals)
@@ -35,12 +36,24 @@ _builder.BuildTopDescriptorsAndMessages(DESCRIPTOR, 'user.v1.user_pb2', _globals
 if not _descriptor._USE_C_DESCRIPTORS:
   _globals['DESCRIPTOR']._loaded_options = None
   _globals['DESCRIPTOR']._serialized_options = b'\n\013com.user.v1B\tUserProtoP\001\242\002\003UXX\252\002\007User.V1\312\002\007User\\V1\342\002\023User\\V1\\GPBMetadata\352\002\010User::V1'
-  _globals['_CREDENTIALTYPE']._serialized_start=692
-  _globals['_CREDENTIALTYPE']._serialized_end=771
-  _globals['_USER']._serialized_start=106
-  _globals['_USER']._serialized_end=329
-  _globals['_USERCREDENTIAL']._serialized_start=332
-  _globals['_USERCREDENTIAL']._serialized_end=575
-  _globals['_USERDETAIL']._serialized_start=577
-  _globals['_USERDETAIL']._serialized_end=690
+  _globals['_USER'].fields_by_name['id']._loaded_options = None
+  _globals['_USER'].fields_by_name['id']._serialized_options = b'\232\204\236\003\022bun:\"type:uuid,pk\"'
+  _globals['_USER'].fields_by_name['created_at']._loaded_options = None
+  _globals['_USER'].fields_by_name['created_at']._serialized_options = b'\232\204\236\003\026bun:\"type:timestamptz\"'
+  _globals['_USER'].fields_by_name['updated_at']._loaded_options = None
+  _globals['_USER'].fields_by_name['updated_at']._serialized_options = b'\232\204\236\003\026bun:\"type:timestamptz\"'
+  _globals['_USER'].fields_by_name['deleted_at']._loaded_options = None
+  _globals['_USER'].fields_by_name['deleted_at']._serialized_options = b'\232\204\236\003+bun:\"type:timestamptz,soft_delete,nullzero\"'
+  _globals['_USERCREDENTIAL'].fields_by_name['user_id']._loaded_options = None
+  _globals['_USERCREDENTIAL'].fields_by_name['user_id']._serialized_options = b'\232\204\236\003\017bun:\"type:uuid\"'
+  _globals['_USERCREDENTIAL'].fields_by_name['data']._loaded_options = None
+  _globals['_USERCREDENTIAL'].fields_by_name['data']._serialized_options = b'\232\204\236\003\020bun:\"type:jsonb\"'
+  _globals['_CREDENTIALTYPE']._serialized_start=891
+  _globals['_CREDENTIALTYPE']._serialized_end=970
+  _globals['_USER']._serialized_start=127
+  _globals['_USER']._serialized_end=483
+  _globals['_USERCREDENTIAL']._serialized_start=486
+  _globals['_USERCREDENTIAL']._serialized_end=774
+  _globals['_USERDETAIL']._serialized_start=776
+  _globals['_USERDETAIL']._serialized_end=889
 # @@protoc_insertion_point(module_scope)

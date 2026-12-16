@@ -23,9 +23,10 @@ _sym_db = _symbol_database.Default()
 
 
 from common.v1 import uuid_pb2 as common_dot_v1_dot_uuid__pb2
+from tagger import tagger_pb2 as tagger_dot_tagger__pb2
 
 
-DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(b'\n\x17\x61\x63\x63\x65ss/v1/binding.proto\x12\taccess.v1\x1a\x14\x63ommon/v1/uuid.proto\"~\n\x07\x42inding\x12\x1f\n\x02id\x18\x01 \x01(\x0b\x32\x0f.common.v1.UUIDR\x02id\x12(\n\x07user_id\x18\x02 \x01(\x0b\x32\x0f.common.v1.UUIDR\x06userId\x12(\n\x07role_id\x18\x03 \x01(\x0b\x32\x0f.common.v1.UUIDR\x06roleIdBb\n\rcom.access.v1B\x0c\x42indingProtoP\x01\xa2\x02\x03\x41XX\xaa\x02\tAccess.V1\xca\x02\tAccess\\V1\xe2\x02\x15\x41\x63\x63\x65ss\\V1\\GPBMetadata\xea\x02\nAccess::V1b\x06proto3')
+DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(b'\n\x17\x61\x63\x63\x65ss/v1/binding.proto\x12\taccess.v1\x1a\x14\x63ommon/v1/uuid.proto\x1a\x13tagger/tagger.proto\"\xc0\x01\n\x07\x42inding\x12\x35\n\x02id\x18\x01 \x01(\x0b\x32\x0f.common.v1.UUIDB\x14\x9a\x84\x9e\x03\x0f\x62un:\"type:uuid\"R\x02id\x12>\n\x07user_id\x18\x02 \x01(\x0b\x32\x0f.common.v1.UUIDB\x14\x9a\x84\x9e\x03\x0f\x62un:\"type:uuid\"R\x06userId\x12>\n\x07role_id\x18\x03 \x01(\x0b\x32\x0f.common.v1.UUIDB\x14\x9a\x84\x9e\x03\x0f\x62un:\"type:uuid\"R\x06roleIdBb\n\rcom.access.v1B\x0c\x42indingProtoP\x01\xa2\x02\x03\x41XX\xaa\x02\tAccess.V1\xca\x02\tAccess\\V1\xe2\x02\x15\x41\x63\x63\x65ss\\V1\\GPBMetadata\xea\x02\nAccess::V1b\x06proto3')
 
 _globals = globals()
 _builder.BuildMessageAndEnumDescriptors(DESCRIPTOR, _globals)
@@ -33,6 +34,12 @@ _builder.BuildTopDescriptorsAndMessages(DESCRIPTOR, 'access.v1.binding_pb2', _gl
 if not _descriptor._USE_C_DESCRIPTORS:
   _globals['DESCRIPTOR']._loaded_options = None
   _globals['DESCRIPTOR']._serialized_options = b'\n\rcom.access.v1B\014BindingProtoP\001\242\002\003AXX\252\002\tAccess.V1\312\002\tAccess\\V1\342\002\025Access\\V1\\GPBMetadata\352\002\nAccess::V1'
-  _globals['_BINDING']._serialized_start=60
-  _globals['_BINDING']._serialized_end=186
+  _globals['_BINDING'].fields_by_name['id']._loaded_options = None
+  _globals['_BINDING'].fields_by_name['id']._serialized_options = b'\232\204\236\003\017bun:\"type:uuid\"'
+  _globals['_BINDING'].fields_by_name['user_id']._loaded_options = None
+  _globals['_BINDING'].fields_by_name['user_id']._serialized_options = b'\232\204\236\003\017bun:\"type:uuid\"'
+  _globals['_BINDING'].fields_by_name['role_id']._loaded_options = None
+  _globals['_BINDING'].fields_by_name['role_id']._serialized_options = b'\232\204\236\003\017bun:\"type:uuid\"'
+  _globals['_BINDING']._serialized_start=82
+  _globals['_BINDING']._serialized_end=274
 # @@protoc_insertion_point(module_scope)

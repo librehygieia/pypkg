@@ -15,6 +15,7 @@ from protobuf import Message
 from protobuf._codegen import file_desc
 
 from ...common.v1 import uuid_pb
+from ...tagger import tagger_pb
 
 if TYPE_CHECKING:
     from protobuf import DescFile
@@ -64,9 +65,10 @@ class Role(Message[_RoleFields]):
 
 
 _DESC = file_desc(
-    b'\n\x14access/v1/role.proto\x12\taccess.v1\x1a\x14common/v1/uuid.proto"s\n\x04Role\x12\x1f\n\x02id\x18\x01 \x01(\x0b2\x0f.common.v1.UUIDR\x02id\x12\x12\n\x04name\x18\x02 \x01(\tR\x04name\x126\n\x0epermission_ids\x18\x03 \x03(\x0b2\x0f.common.v1.UUIDR\rpermissionIdsB_\n\rcom.access.v1B\tRoleProtoP\x01\xa2\x02\x03AXX\xaa\x02\tAccess.V1\xca\x02\tAccess\\V1\xe2\x02\x15Access\\V1\\GPBMetadata\xea\x02\nAccess::V1b\x06proto3',
+    b'\n\x14access/v1/role.proto\x12\taccess.v1\x1a\x14common/v1/uuid.proto\x1a\x13tagger/tagger.proto"\xa1\x01\n\x04Role\x125\n\x02id\x18\x01 \x01(\x0b2\x0f.common.v1.UUIDR\x02idB\x14\x9a\x84\x9e\x03\x0fbun:"type:uuid"\x12\x12\n\x04name\x18\x02 \x01(\tR\x04name\x12N\n\x0epermission_ids\x18\x03 \x03(\x0b2\x0f.common.v1.UUIDR\rpermissionIdsB\x16\x9a\x84\x9e\x03\x11bun:"type:uuid[]"B_\n\rcom.access.v1B\tRoleProtoP\x01\xa2\x02\x03AXX\xaa\x02\tAccess.V1\xca\x02\tAccess\\V1\xe2\x02\x15Access\\V1\\GPBMetadata\xea\x02\nAccess::V1b\x06proto3',
     [
         uuid_pb.desc(),
+        tagger_pb.desc(),
     ],
     {
         "Role": Role,

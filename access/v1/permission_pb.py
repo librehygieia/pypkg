@@ -16,6 +16,7 @@ from protobuf._codegen import file_desc
 from protobuf.wkt.google.protobuf import struct_pb
 
 from ...common.v1 import uuid_pb
+from ...tagger import tagger_pb
 
 if TYPE_CHECKING:
     from protobuf import DescFile
@@ -91,10 +92,11 @@ class Effect(Enum):
 
 
 _DESC = file_desc(
-    b'\n\x1aaccess/v1/permission.proto\x12\taccess.v1\x1a\x14common/v1/uuid.proto\x1a\x1cgoogle/protobuf/struct.proto"u\n\nPermission\x12\x1f\n\x02id\x18\x01 \x01(\x0b2\x0f.common.v1.UUIDR\x02id\x12\x12\n\x04name\x18\x02 \x01(\tR\x04name\x122\n\x08resource\x18\x03 \x01(\x0b2\x16.google.protobuf.ValueR\x08resource*C\n\x06Effect\x12\x16\n\x12EFFECT_UNSPECIFIED\x10\x00\x12\x10\n\x0cEFFECT_ALLOW\x10\x01\x12\x0f\n\x0bEFFECT_DENY\x10\x02Be\n\rcom.access.v1B\x0fPermissionProtoP\x01\xa2\x02\x03AXX\xaa\x02\tAccess.V1\xca\x02\tAccess\\V1\xe2\x02\x15Access\\V1\\GPBMetadata\xea\x02\nAccess::V1b\x06proto3',
+    b'\n\x1aaccess/v1/permission.proto\x12\taccess.v1\x1a\x14common/v1/uuid.proto\x1a\x1cgoogle/protobuf/struct.proto\x1a\x13tagger/tagger.proto"\xa2\x01\n\nPermission\x125\n\x02id\x18\x01 \x01(\x0b2\x0f.common.v1.UUIDR\x02idB\x14\x9a\x84\x9e\x03\x0fbun:"type:uuid"\x12\x12\n\x04name\x18\x02 \x01(\tR\x04name\x12I\n\x08resource\x18\x03 \x01(\x0b2\x16.google.protobuf.ValueR\x08resourceB\x15\x9a\x84\x9e\x03\x10bun:"type:jsonb"*C\n\x06Effect\x12\x16\n\x12EFFECT_UNSPECIFIED\x10\x00\x12\x10\n\x0cEFFECT_ALLOW\x10\x01\x12\x0f\n\x0bEFFECT_DENY\x10\x02Be\n\rcom.access.v1B\x0fPermissionProtoP\x01\xa2\x02\x03AXX\xaa\x02\tAccess.V1\xca\x02\tAccess\\V1\xe2\x02\x15Access\\V1\\GPBMetadata\xea\x02\nAccess::V1b\x06proto3',
     [
         uuid_pb.desc(),
         struct_pb.desc(),
+        tagger_pb.desc(),
     ],
     {
         "Permission": Permission,

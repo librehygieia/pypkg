@@ -16,6 +16,7 @@ from protobuf._codegen import file_desc
 from protobuf.wkt.google.protobuf import struct_pb
 
 from ...common.v1 import time_pb, uuid_pb
+from ...tagger import tagger_pb
 
 if TYPE_CHECKING:
     from protobuf import DescFile
@@ -185,11 +186,12 @@ class CredentialType(Enum):
 
 
 _DESC = file_desc(
-    b'\n\x12user/v1/user.proto\x12\x07user.v1\x1a\x14common/v1/time.proto\x1a\x14common/v1/uuid.proto\x1a\x1cgoogle/protobuf/struct.proto"\xdf\x01\n\x04User\x12\x1f\n\x02id\x18\x01 \x01(\x0b2\x0f.common.v1.UUIDR\x02id\x12\x12\n\x04name\x18\x02 \x01(\tR\x04name\x12.\n\ncreated_at\x18\x03 \x01(\x0b2\x0f.common.v1.TimeR\tcreatedAt\x12.\n\nupdated_at\x18\x04 \x01(\x0b2\x0f.common.v1.TimeR\tupdatedAt\x123\n\ndeleted_at\x18\x05 \x01(\x0b2\x0f.common.v1.TimeH\x00R\tdeletedAt\x88\x01\x01B\r\n\x0b_deleted_at"\xf3\x01\n\x0eUserCredential\x12(\n\x07user_id\x18\x01 \x01(\x0b2\x0f.common.v1.UUIDR\x06userId\x12+\n\x04type\x18\x02 \x01(\x0e2\x17.user.v1.CredentialTypeR\x04type\x12*\n\x04data\x18\x03 \x01(\x0b2\x16.google.protobuf.ValueR\x04data\x12.\n\ncreated_at\x18\x04 \x01(\x0b2\x0f.common.v1.TimeR\tcreatedAt\x12.\n\nupdated_at\x18\x05 \x01(\x0b2\x0f.common.v1.TimeR\tupdatedAt"q\n\nUserDetail\x12!\n\x04user\x18\x01 \x01(\x0b2\r.user.v1.UserR\x04user\x12@\n\x0fuser_credential\x18\x02 \x03(\x0b2\x17.user.v1.UserCredentialR\x0euserCredential*O\n\x0eCredentialType\x12\x1f\n\x1bCREDENTIAL_TYPE_UNSPECIFIED\x10\x00\x12\x1c\n\x18CREDENTIAL_TYPE_PASSWORD\x10\x01BU\n\x0bcom.user.v1B\tUserProtoP\x01\xa2\x02\x03UXX\xaa\x02\x07User.V1\xca\x02\x07User\\V1\xe2\x02\x13User\\V1\\GPBMetadata\xea\x02\x08User::V1b\x06proto3',
+    b'\n\x12user/v1/user.proto\x12\x07user.v1\x1a\x14common/v1/time.proto\x1a\x14common/v1/uuid.proto\x1a\x1cgoogle/protobuf/struct.proto\x1a\x13tagger/tagger.proto"\xe4\x02\n\x04User\x128\n\x02id\x18\x01 \x01(\x0b2\x0f.common.v1.UUIDR\x02idB\x17\x9a\x84\x9e\x03\x12bun:"type:uuid,pk"\x12\x12\n\x04name\x18\x02 \x01(\tR\x04name\x12K\n\ncreated_at\x18\x03 \x01(\x0b2\x0f.common.v1.TimeR\tcreatedAtB\x1b\x9a\x84\x9e\x03\x16bun:"type:timestamptz"\x12K\n\nupdated_at\x18\x04 \x01(\x0b2\x0f.common.v1.TimeR\tupdatedAtB\x1b\x9a\x84\x9e\x03\x16bun:"type:timestamptz"\x12e\n\ndeleted_at\x18\x05 \x01(\x0b2\x0f.common.v1.TimeH\x00R\tdeletedAtB0\x9a\x84\x9e\x03+bun:"type:timestamptz,soft_delete,nullzero"\x88\x01\x01B\r\n\x0b_deleted_at"\xa0\x02\n\x0eUserCredential\x12>\n\x07user_id\x18\x01 \x01(\x0b2\x0f.common.v1.UUIDR\x06userIdB\x14\x9a\x84\x9e\x03\x0fbun:"type:uuid"\x12+\n\x04type\x18\x02 \x01(\x0e2\x17.user.v1.CredentialTypeR\x04type\x12A\n\x04data\x18\x03 \x01(\x0b2\x16.google.protobuf.ValueR\x04dataB\x15\x9a\x84\x9e\x03\x10bun:"type:jsonb"\x12.\n\ncreated_at\x18\x04 \x01(\x0b2\x0f.common.v1.TimeR\tcreatedAt\x12.\n\nupdated_at\x18\x05 \x01(\x0b2\x0f.common.v1.TimeR\tupdatedAt"q\n\nUserDetail\x12!\n\x04user\x18\x01 \x01(\x0b2\r.user.v1.UserR\x04user\x12@\n\x0fuser_credential\x18\x02 \x03(\x0b2\x17.user.v1.UserCredentialR\x0euserCredential*O\n\x0eCredentialType\x12\x1f\n\x1bCREDENTIAL_TYPE_UNSPECIFIED\x10\x00\x12\x1c\n\x18CREDENTIAL_TYPE_PASSWORD\x10\x01BU\n\x0bcom.user.v1B\tUserProtoP\x01\xa2\x02\x03UXX\xaa\x02\x07User.V1\xca\x02\x07User\\V1\xe2\x02\x13User\\V1\\GPBMetadata\xea\x02\x08User::V1b\x06proto3',
     [
         time_pb.desc(),
         uuid_pb.desc(),
         struct_pb.desc(),
+        tagger_pb.desc(),
     ],
     {
         "User": User,

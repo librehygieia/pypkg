@@ -15,6 +15,7 @@ from protobuf import Message
 from protobuf._codegen import file_desc
 
 from ...common.v1 import uuid_pb
+from ...tagger import tagger_pb
 
 if TYPE_CHECKING:
     from protobuf import DescFile
@@ -64,9 +65,10 @@ class Binding(Message[_BindingFields]):
 
 
 _DESC = file_desc(
-    b'\n\x17access/v1/binding.proto\x12\taccess.v1\x1a\x14common/v1/uuid.proto"~\n\x07Binding\x12\x1f\n\x02id\x18\x01 \x01(\x0b2\x0f.common.v1.UUIDR\x02id\x12(\n\x07user_id\x18\x02 \x01(\x0b2\x0f.common.v1.UUIDR\x06userId\x12(\n\x07role_id\x18\x03 \x01(\x0b2\x0f.common.v1.UUIDR\x06roleIdBb\n\rcom.access.v1B\x0cBindingProtoP\x01\xa2\x02\x03AXX\xaa\x02\tAccess.V1\xca\x02\tAccess\\V1\xe2\x02\x15Access\\V1\\GPBMetadata\xea\x02\nAccess::V1b\x06proto3',
+    b'\n\x17access/v1/binding.proto\x12\taccess.v1\x1a\x14common/v1/uuid.proto\x1a\x13tagger/tagger.proto"\xc0\x01\n\x07Binding\x125\n\x02id\x18\x01 \x01(\x0b2\x0f.common.v1.UUIDR\x02idB\x14\x9a\x84\x9e\x03\x0fbun:"type:uuid"\x12>\n\x07user_id\x18\x02 \x01(\x0b2\x0f.common.v1.UUIDR\x06userIdB\x14\x9a\x84\x9e\x03\x0fbun:"type:uuid"\x12>\n\x07role_id\x18\x03 \x01(\x0b2\x0f.common.v1.UUIDR\x06roleIdB\x14\x9a\x84\x9e\x03\x0fbun:"type:uuid"Bb\n\rcom.access.v1B\x0cBindingProtoP\x01\xa2\x02\x03AXX\xaa\x02\tAccess.V1\xca\x02\tAccess\\V1\xe2\x02\x15Access\\V1\\GPBMetadata\xea\x02\nAccess::V1b\x06proto3',
     [
         uuid_pb.desc(),
+        tagger_pb.desc(),
     ],
     {
         "Binding": Binding,

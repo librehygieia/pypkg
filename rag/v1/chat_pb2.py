@@ -24,11 +24,12 @@ _sym_db = _symbol_database.Default()
 
 from common.v1 import time_pb2 as common_dot_v1_dot_time__pb2
 from common.v1 import uuid_pb2 as common_dot_v1_dot_uuid__pb2
+from google.protobuf import any_pb2 as google_dot_protobuf_dot_any__pb2
 from google.protobuf import struct_pb2 as google_dot_protobuf_dot_struct__pb2
 from tagger import tagger_pb2 as tagger_dot_tagger__pb2
 
 
-DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(b'\n\x11rag/v1/chat.proto\x12\x06rag.v1\x1a\x14\x63ommon/v1/time.proto\x1a\x14\x63ommon/v1/uuid.proto\x1a\x1cgoogle/protobuf/struct.proto\x1a\x13tagger/tagger.proto\"\xa7\x03\n\x04\x43hat\x12\x38\n\x02id\x18\x01 \x01(\x0b\x32\x0f.common.v1.UUIDB\x17\x9a\x84\x9e\x03\x12\x62un:\"type:uuid,pk\"R\x02id\x12\x12\n\x04name\x18\x02 \x01(\tR\x04name\x12\x41\n\x04\x64\x61ta\x18\x03 \x01(\x0b\x32\x16.google.protobuf.ValueB\x15\x9a\x84\x9e\x03\x10\x62un:\"type:jsonb\"R\x04\x64\x61ta\x12K\n\ncreated_at\x18\x04 \x01(\x0b\x32\x0f.common.v1.TimeB\x1b\x9a\x84\x9e\x03\x16\x62un:\"type:timestamptz\"R\tcreatedAt\x12K\n\nupdated_at\x18\x05 \x01(\x0b\x32\x0f.common.v1.TimeB\x1b\x9a\x84\x9e\x03\x16\x62un:\"type:timestamptz\"R\tupdatedAt\x12\x65\n\ndeleted_at\x18\x06 \x01(\x0b\x32\x0f.common.v1.TimeB0\x9a\x84\x9e\x03+bun:\"type:timestamptz,soft_delete,nullzero\"H\x00R\tdeletedAt\x88\x01\x01\x42\r\n\x0b_deleted_at\"<\n\x08\x43hatData\x12\x30\n\x0bresource_id\x18\x01 \x01(\x0b\x32\x0f.common.v1.UUIDR\nresourceId\"\xe5\x03\n\x07Message\x12\x38\n\x02id\x18\x01 \x01(\x0b\x32\x0f.common.v1.UUIDB\x17\x9a\x84\x9e\x03\x12\x62un:\"type:uuid,pk\"R\x02id\x12>\n\x07\x63hat_id\x18\x02 \x01(\x0b\x32\x0f.common.v1.UUIDB\x14\x9a\x84\x9e\x03\x0f\x62un:\"type:uuid\"R\x06\x63hatId\x12\x12\n\x04role\x18\x03 \x01(\tR\x04role\x12\x18\n\x07\x63ontent\x18\x04 \x01(\tR\x07\x63ontent\x12\x18\n\x05top_k\x18\x05 \x01(\rH\x00R\x04topK\x88\x01\x01\x12K\n\ncreated_at\x18\x06 \x01(\x0b\x32\x0f.common.v1.TimeB\x1b\x9a\x84\x9e\x03\x16\x62un:\"type:timestamptz\"R\tcreatedAt\x12K\n\nupdated_at\x18\x07 \x01(\x0b\x32\x0f.common.v1.TimeB\x1b\x9a\x84\x9e\x03\x16\x62un:\"type:timestamptz\"R\tupdatedAt\x12\x65\n\ndeleted_at\x18\x08 \x01(\x0b\x32\x0f.common.v1.TimeB0\x9a\x84\x9e\x03+bun:\"type:timestamptz,soft_delete,nullzero\"H\x01R\tdeletedAt\x88\x01\x01\x42\x08\n\x06_top_kB\r\n\x0b_deleted_atBP\n\ncom.rag.v1B\tChatProtoP\x01\xa2\x02\x03RXX\xaa\x02\x06Rag.V1\xca\x02\x06Rag\\V1\xe2\x02\x12Rag\\V1\\GPBMetadata\xea\x02\x07Rag::V1b\x06proto3')
+DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(b'\n\x11rag/v1/chat.proto\x12\x06rag.v1\x1a\x14\x63ommon/v1/time.proto\x1a\x14\x63ommon/v1/uuid.proto\x1a\x19google/protobuf/any.proto\x1a\x1cgoogle/protobuf/struct.proto\x1a\x13tagger/tagger.proto\"\xa7\x03\n\x04\x43hat\x12\x38\n\x02id\x18\x01 \x01(\x0b\x32\x0f.common.v1.UUIDB\x17\x9a\x84\x9e\x03\x12\x62un:\"type:uuid,pk\"R\x02id\x12\x12\n\x04name\x18\x02 \x01(\tR\x04name\x12\x41\n\x04\x64\x61ta\x18\x03 \x01(\x0b\x32\x16.google.protobuf.ValueB\x15\x9a\x84\x9e\x03\x10\x62un:\"type:jsonb\"R\x04\x64\x61ta\x12K\n\ncreated_at\x18\x04 \x01(\x0b\x32\x0f.common.v1.TimeB\x1b\x9a\x84\x9e\x03\x16\x62un:\"type:timestamptz\"R\tcreatedAt\x12K\n\nupdated_at\x18\x05 \x01(\x0b\x32\x0f.common.v1.TimeB\x1b\x9a\x84\x9e\x03\x16\x62un:\"type:timestamptz\"R\tupdatedAt\x12\x65\n\ndeleted_at\x18\x06 \x01(\x0b\x32\x0f.common.v1.TimeB0\x9a\x84\x9e\x03+bun:\"type:timestamptz,soft_delete,nullzero\"H\x00R\tdeletedAt\x88\x01\x01\x42\r\n\x0b_deleted_at\"<\n\x08\x43hatData\x12\x30\n\x0bresource_id\x18\x01 \x03(\x0b\x32\x0f.common.v1.UUIDR\nresourceId\"\x8a\x05\n\x07Message\x12\x38\n\x02id\x18\x01 \x01(\x0b\x32\x0f.common.v1.UUIDB\x17\x9a\x84\x9e\x03\x12\x62un:\"type:uuid,pk\"R\x02id\x12>\n\x07\x63hat_id\x18\x02 \x01(\x0b\x32\x0f.common.v1.UUIDB\x14\x9a\x84\x9e\x03\x0f\x62un:\"type:uuid\"R\x06\x63hatId\x12\x12\n\x04role\x18\x03 \x01(\tR\x04role\x12\x18\n\x07\x63ontent\x18\x04 \x01(\tR\x07\x63ontent\x12\x18\n\x05top_k\x18\x05 \x01(\rH\x00R\x04topK\x88\x01\x01\x12P\n\x08metadata\x18\x06 \x03(\x0b\x32\x1d.rag.v1.Message.MetadataEntryB\x15\x9a\x84\x9e\x03\x10\x62un:\"type:jsonb\"R\x08metadata\x12K\n\ncreated_at\x18\x07 \x01(\x0b\x32\x0f.common.v1.TimeB\x1b\x9a\x84\x9e\x03\x16\x62un:\"type:timestamptz\"R\tcreatedAt\x12K\n\nupdated_at\x18\x08 \x01(\x0b\x32\x0f.common.v1.TimeB\x1b\x9a\x84\x9e\x03\x16\x62un:\"type:timestamptz\"R\tupdatedAt\x12\x65\n\ndeleted_at\x18\t \x01(\x0b\x32\x0f.common.v1.TimeB0\x9a\x84\x9e\x03+bun:\"type:timestamptz,soft_delete,nullzero\"H\x01R\tdeletedAt\x88\x01\x01\x1aQ\n\rMetadataEntry\x12\x10\n\x03key\x18\x01 \x01(\tR\x03key\x12*\n\x05value\x18\x02 \x01(\x0b\x32\x14.google.protobuf.AnyR\x05value:\x02\x38\x01\x42\x08\n\x06_top_kB\r\n\x0b_deleted_atBP\n\ncom.rag.v1B\tChatProtoP\x01\xa2\x02\x03RXX\xaa\x02\x06Rag.V1\xca\x02\x06Rag\\V1\xe2\x02\x12Rag\\V1\\GPBMetadata\xea\x02\x07Rag::V1b\x06proto3')
 
 _globals = globals()
 _builder.BuildMessageAndEnumDescriptors(DESCRIPTOR, _globals)
@@ -46,20 +47,26 @@ if not _descriptor._USE_C_DESCRIPTORS:
   _globals['_CHAT'].fields_by_name['updated_at']._serialized_options = b'\232\204\236\003\026bun:\"type:timestamptz\"'
   _globals['_CHAT'].fields_by_name['deleted_at']._loaded_options = None
   _globals['_CHAT'].fields_by_name['deleted_at']._serialized_options = b'\232\204\236\003+bun:\"type:timestamptz,soft_delete,nullzero\"'
+  _globals['_MESSAGE_METADATAENTRY']._loaded_options = None
+  _globals['_MESSAGE_METADATAENTRY']._serialized_options = b'8\001'
   _globals['_MESSAGE'].fields_by_name['id']._loaded_options = None
   _globals['_MESSAGE'].fields_by_name['id']._serialized_options = b'\232\204\236\003\022bun:\"type:uuid,pk\"'
   _globals['_MESSAGE'].fields_by_name['chat_id']._loaded_options = None
   _globals['_MESSAGE'].fields_by_name['chat_id']._serialized_options = b'\232\204\236\003\017bun:\"type:uuid\"'
+  _globals['_MESSAGE'].fields_by_name['metadata']._loaded_options = None
+  _globals['_MESSAGE'].fields_by_name['metadata']._serialized_options = b'\232\204\236\003\020bun:\"type:jsonb\"'
   _globals['_MESSAGE'].fields_by_name['created_at']._loaded_options = None
   _globals['_MESSAGE'].fields_by_name['created_at']._serialized_options = b'\232\204\236\003\026bun:\"type:timestamptz\"'
   _globals['_MESSAGE'].fields_by_name['updated_at']._loaded_options = None
   _globals['_MESSAGE'].fields_by_name['updated_at']._serialized_options = b'\232\204\236\003\026bun:\"type:timestamptz\"'
   _globals['_MESSAGE'].fields_by_name['deleted_at']._loaded_options = None
   _globals['_MESSAGE'].fields_by_name['deleted_at']._serialized_options = b'\232\204\236\003+bun:\"type:timestamptz,soft_delete,nullzero\"'
-  _globals['_CHAT']._serialized_start=125
-  _globals['_CHAT']._serialized_end=548
-  _globals['_CHATDATA']._serialized_start=550
-  _globals['_CHATDATA']._serialized_end=610
-  _globals['_MESSAGE']._serialized_start=613
-  _globals['_MESSAGE']._serialized_end=1098
+  _globals['_CHAT']._serialized_start=152
+  _globals['_CHAT']._serialized_end=575
+  _globals['_CHATDATA']._serialized_start=577
+  _globals['_CHATDATA']._serialized_end=637
+  _globals['_MESSAGE']._serialized_start=640
+  _globals['_MESSAGE']._serialized_end=1290
+  _globals['_MESSAGE_METADATAENTRY']._serialized_start=1184
+  _globals['_MESSAGE_METADATAENTRY']._serialized_end=1265
 # @@protoc_insertion_point(module_scope)

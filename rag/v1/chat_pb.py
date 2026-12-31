@@ -13,13 +13,14 @@ from typing import Literal, TYPE_CHECKING, TypeAlias
 
 from protobuf import Message as Message_
 from protobuf._codegen import file_desc
-from protobuf.wkt.google.protobuf import struct_pb
+from protobuf.wkt.google.protobuf import any_pb, struct_pb
 
 from ...common.v1 import time_pb, uuid_pb
 from ...tagger import tagger_pb
 
 if TYPE_CHECKING:
     from protobuf import DescFile
+    from protobuf.wkt.google.protobuf.any_pb import Any
     from protobuf.wkt.google.protobuf.struct_pb import Value
 
     from ...common.v1.time_pb import Time
@@ -97,7 +98,7 @@ class ChatData(Message_[_ChatDataFields]):
     Attributes:
         resource_id:
             ```proto
-            optional common.v1.UUID resource_id = 1;
+            repeated common.v1.UUID resource_id = 1;
             ```
     """
 
@@ -108,13 +109,13 @@ class ChatData(Message_[_ChatDataFields]):
         def __init__(
             self,
             *,
-            resource_id: UUID | None = None,
+            resource_id: list[UUID] | None = None,
         ) -> None:
             pass
 
-        resource_id: UUID | None
+        resource_id: list[UUID]
 
-_MessageFields: TypeAlias = Literal["id", "chat_id", "role", "content", "top_k", "created_at", "updated_at", "deleted_at"]
+_MessageFields: TypeAlias = Literal["id", "chat_id", "role", "content", "top_k", "metadata", "created_at", "updated_at", "deleted_at"]
 
 class Message(Message_[_MessageFields]):
     """
@@ -143,21 +144,25 @@ class Message(Message_[_MessageFields]):
             ```proto
             optional uint32 top_k = 5;
             ```
+        metadata:
+            ```proto
+            map<string, google.protobuf.Any> metadata = 6;
+            ```
         created_at:
             ```proto
-            optional common.v1.Time created_at = 6;
+            optional common.v1.Time created_at = 7;
             ```
         updated_at:
             ```proto
-            optional common.v1.Time updated_at = 7;
+            optional common.v1.Time updated_at = 8;
             ```
         deleted_at:
             ```proto
-            optional common.v1.Time deleted_at = 8;
+            optional common.v1.Time deleted_at = 9;
             ```
     """
 
-    __slots__ = ("id", "chat_id", "role", "content", "top_k", "created_at", "updated_at", "deleted_at")
+    __slots__ = ("id", "chat_id", "role", "content", "top_k", "metadata", "created_at", "updated_at", "deleted_at")
 
     if TYPE_CHECKING:
 
@@ -169,6 +174,7 @@ class Message(Message_[_MessageFields]):
             role: str = "",
             content: str = "",
             top_k: int | None = None,
+            metadata: dict[str, Any] | None = None,
             created_at: Time | None = None,
             updated_at: Time | None = None,
             deleted_at: Time | None = None,
@@ -180,16 +186,18 @@ class Message(Message_[_MessageFields]):
         role: str
         content: str
         top_k: int
+        metadata: dict[str, Any]
         created_at: Time | None
         updated_at: Time | None
         deleted_at: Time | None
 
 
 _DESC = file_desc(
-    b'\n\x11rag/v1/chat.proto\x12\x06rag.v1\x1a\x14common/v1/time.proto\x1a\x14common/v1/uuid.proto\x1a\x1cgoogle/protobuf/struct.proto\x1a\x13tagger/tagger.proto"\xa7\x03\n\x04Chat\x128\n\x02id\x18\x01 \x01(\x0b2\x0f.common.v1.UUIDR\x02idB\x17\x9a\x84\x9e\x03\x12bun:"type:uuid,pk"\x12\x12\n\x04name\x18\x02 \x01(\tR\x04name\x12A\n\x04data\x18\x03 \x01(\x0b2\x16.google.protobuf.ValueR\x04dataB\x15\x9a\x84\x9e\x03\x10bun:"type:jsonb"\x12K\n\ncreated_at\x18\x04 \x01(\x0b2\x0f.common.v1.TimeR\tcreatedAtB\x1b\x9a\x84\x9e\x03\x16bun:"type:timestamptz"\x12K\n\nupdated_at\x18\x05 \x01(\x0b2\x0f.common.v1.TimeR\tupdatedAtB\x1b\x9a\x84\x9e\x03\x16bun:"type:timestamptz"\x12e\n\ndeleted_at\x18\x06 \x01(\x0b2\x0f.common.v1.TimeH\x00R\tdeletedAtB0\x9a\x84\x9e\x03+bun:"type:timestamptz,soft_delete,nullzero"\x88\x01\x01B\r\n\x0b_deleted_at"<\n\x08ChatData\x120\n\x0bresource_id\x18\x01 \x01(\x0b2\x0f.common.v1.UUIDR\nresourceId"\xe5\x03\n\x07Message\x128\n\x02id\x18\x01 \x01(\x0b2\x0f.common.v1.UUIDR\x02idB\x17\x9a\x84\x9e\x03\x12bun:"type:uuid,pk"\x12>\n\x07chat_id\x18\x02 \x01(\x0b2\x0f.common.v1.UUIDR\x06chatIdB\x14\x9a\x84\x9e\x03\x0fbun:"type:uuid"\x12\x12\n\x04role\x18\x03 \x01(\tR\x04role\x12\x18\n\x07content\x18\x04 \x01(\tR\x07content\x12\x18\n\x05top_k\x18\x05 \x01(\rH\x00R\x04topK\x88\x01\x01\x12K\n\ncreated_at\x18\x06 \x01(\x0b2\x0f.common.v1.TimeR\tcreatedAtB\x1b\x9a\x84\x9e\x03\x16bun:"type:timestamptz"\x12K\n\nupdated_at\x18\x07 \x01(\x0b2\x0f.common.v1.TimeR\tupdatedAtB\x1b\x9a\x84\x9e\x03\x16bun:"type:timestamptz"\x12e\n\ndeleted_at\x18\x08 \x01(\x0b2\x0f.common.v1.TimeH\x01R\tdeletedAtB0\x9a\x84\x9e\x03+bun:"type:timestamptz,soft_delete,nullzero"\x88\x01\x01B\x08\n\x06_top_kB\r\n\x0b_deleted_atBP\n\ncom.rag.v1B\tChatProtoP\x01\xa2\x02\x03RXX\xaa\x02\x06Rag.V1\xca\x02\x06Rag\\V1\xe2\x02\x12Rag\\V1\\GPBMetadata\xea\x02\x07Rag::V1b\x06proto3',
+    b'\n\x11rag/v1/chat.proto\x12\x06rag.v1\x1a\x14common/v1/time.proto\x1a\x14common/v1/uuid.proto\x1a\x19google/protobuf/any.proto\x1a\x1cgoogle/protobuf/struct.proto\x1a\x13tagger/tagger.proto"\xa7\x03\n\x04Chat\x128\n\x02id\x18\x01 \x01(\x0b2\x0f.common.v1.UUIDR\x02idB\x17\x9a\x84\x9e\x03\x12bun:"type:uuid,pk"\x12\x12\n\x04name\x18\x02 \x01(\tR\x04name\x12A\n\x04data\x18\x03 \x01(\x0b2\x16.google.protobuf.ValueR\x04dataB\x15\x9a\x84\x9e\x03\x10bun:"type:jsonb"\x12K\n\ncreated_at\x18\x04 \x01(\x0b2\x0f.common.v1.TimeR\tcreatedAtB\x1b\x9a\x84\x9e\x03\x16bun:"type:timestamptz"\x12K\n\nupdated_at\x18\x05 \x01(\x0b2\x0f.common.v1.TimeR\tupdatedAtB\x1b\x9a\x84\x9e\x03\x16bun:"type:timestamptz"\x12e\n\ndeleted_at\x18\x06 \x01(\x0b2\x0f.common.v1.TimeH\x00R\tdeletedAtB0\x9a\x84\x9e\x03+bun:"type:timestamptz,soft_delete,nullzero"\x88\x01\x01B\r\n\x0b_deleted_at"<\n\x08ChatData\x120\n\x0bresource_id\x18\x01 \x03(\x0b2\x0f.common.v1.UUIDR\nresourceId"\x8a\x05\n\x07Message\x128\n\x02id\x18\x01 \x01(\x0b2\x0f.common.v1.UUIDR\x02idB\x17\x9a\x84\x9e\x03\x12bun:"type:uuid,pk"\x12>\n\x07chat_id\x18\x02 \x01(\x0b2\x0f.common.v1.UUIDR\x06chatIdB\x14\x9a\x84\x9e\x03\x0fbun:"type:uuid"\x12\x12\n\x04role\x18\x03 \x01(\tR\x04role\x12\x18\n\x07content\x18\x04 \x01(\tR\x07content\x12\x18\n\x05top_k\x18\x05 \x01(\rH\x00R\x04topK\x88\x01\x01\x12P\n\x08metadata\x18\x06 \x03(\x0b2\x1d.rag.v1.Message.MetadataEntryR\x08metadataB\x15\x9a\x84\x9e\x03\x10bun:"type:jsonb"\x12K\n\ncreated_at\x18\x07 \x01(\x0b2\x0f.common.v1.TimeR\tcreatedAtB\x1b\x9a\x84\x9e\x03\x16bun:"type:timestamptz"\x12K\n\nupdated_at\x18\x08 \x01(\x0b2\x0f.common.v1.TimeR\tupdatedAtB\x1b\x9a\x84\x9e\x03\x16bun:"type:timestamptz"\x12e\n\ndeleted_at\x18\t \x01(\x0b2\x0f.common.v1.TimeH\x01R\tdeletedAtB0\x9a\x84\x9e\x03+bun:"type:timestamptz,soft_delete,nullzero"\x88\x01\x01\x1aQ\n\rMetadataEntry\x12\x10\n\x03key\x18\x01 \x01(\tR\x03key\x12*\n\x05value\x18\x02 \x01(\x0b2\x14.google.protobuf.AnyR\x05value:\x028\x01B\x08\n\x06_top_kB\r\n\x0b_deleted_atBP\n\ncom.rag.v1B\tChatProtoP\x01\xa2\x02\x03RXX\xaa\x02\x06Rag.V1\xca\x02\x06Rag\\V1\xe2\x02\x12Rag\\V1\\GPBMetadata\xea\x02\x07Rag::V1b\x06proto3',
     [
         time_pb.desc(),
         uuid_pb.desc(),
+        any_pb.desc(),
         struct_pb.desc(),
         tagger_pb.desc(),
     ],

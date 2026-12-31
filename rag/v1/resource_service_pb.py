@@ -129,7 +129,7 @@ class DeleteResourceResponse(Message[_DeleteResourceResponseFields]):
         ) -> None:
             pass
 
-_ListResourceRequestFields: TypeAlias = Literal["pagination", "id"]
+_ListResourceRequestFields: TypeAlias = Literal["pagination", "id", "name", "type"]
 
 class ListResourceRequest(Message[_ListResourceRequestFields]):
     """
@@ -146,9 +146,17 @@ class ListResourceRequest(Message[_ListResourceRequestFields]):
             ```proto
             repeated common.v1.UUID id = 2;
             ```
+        name:
+            ```proto
+            optional string name = 3;
+            ```
+        type:
+            ```proto
+            optional rag.v1.ResourceType type = 4;
+            ```
     """
 
-    __slots__ = ("pagination", "id")
+    __slots__ = ("pagination", "id", "name", "type")
 
     if TYPE_CHECKING:
 
@@ -157,11 +165,15 @@ class ListResourceRequest(Message[_ListResourceRequestFields]):
             *,
             pagination: Pagination | None = None,
             id: list[UUID] | None = None,
+            name: str | None = None,
+            type: ResourceType | None = None,
         ) -> None:
             pass
 
         pagination: Pagination | None
         id: list[UUID]
+        name: str
+        type: ResourceType
 
 _ListResourceResponseFields: TypeAlias = Literal["count", "data"]
 
@@ -257,7 +269,7 @@ class UpdateResourceResponse(Message[_UpdateResourceResponseFields]):
 
 
 _DESC = file_desc(
-    b'\n\x1drag/v1/resource_service.proto\x12\x06rag.v1\x1a\x1acommon/v1/pagination.proto\x1a\x14common/v1/uuid.proto\x1a\x15rag/v1/resource.proto"\x7f\n\x15CreateResourceRequest\x12\x12\n\x04name\x18\x01 \x01(\tR\x04name\x12(\n\x04type\x18\x02 \x01(\x0e2\x14.rag.v1.ResourceTypeR\x04type\x12(\n\x04data\x18\x03 \x01(\x0b2\x14.rag.v1.ResourceDataR\x04data"\x18\n\x16CreateResourceResponse"8\n\x15DeleteResourceRequest\x12\x1f\n\x02id\x18\x01 \x03(\x0b2\x0f.common.v1.UUIDR\x02id"\x18\n\x16DeleteResourceResponse"\x81\x01\n\x13ListResourceRequest\x12:\n\npagination\x18\x01 \x01(\x0b2\x15.common.v1.PaginationH\x00R\npagination\x88\x01\x01\x12\x1f\n\x02id\x18\x02 \x03(\x0b2\x0f.common.v1.UUIDR\x02idB\r\n\x0b_pagination"R\n\x14ListResourceResponse\x12\x14\n\x05count\x18\x01 \x01(\x03R\x05count\x12$\n\x04data\x18\x02 \x03(\x0b2\x10.rag.v1.ResourceR\x04data"v\n\x15UpdateResourceRequest\x12\x1f\n\x02id\x18\x01 \x01(\x0b2\x0f.common.v1.UUIDR\x02id\x12\x12\n\x04name\x18\x02 \x01(\tR\x04name\x12(\n\x04data\x18\x03 \x01(\x0b2\x14.rag.v1.ResourceDataR\x04data"\x18\n\x16UpdateResourceResponse2\xcf\x02\n\x0fResourceService\x12O\n\x0eCreateResource\x12\x1d.rag.v1.CreateResourceRequest\x1a\x1e.rag.v1.CreateResourceResponse\x12O\n\x0eDeleteResource\x12\x1d.rag.v1.DeleteResourceRequest\x1a\x1e.rag.v1.DeleteResourceResponse\x12I\n\x0cListResource\x12\x1b.rag.v1.ListResourceRequest\x1a\x1c.rag.v1.ListResourceResponse\x12O\n\x0eUpdateResource\x12\x1d.rag.v1.UpdateResourceRequest\x1a\x1e.rag.v1.UpdateResourceResponseB[\n\ncom.rag.v1B\x14ResourceServiceProtoP\x01\xa2\x02\x03RXX\xaa\x02\x06Rag.V1\xca\x02\x06Rag\\V1\xe2\x02\x12Rag\\V1\\GPBMetadata\xea\x02\x07Rag::V1b\x06proto3',
+    b'\n\x1drag/v1/resource_service.proto\x12\x06rag.v1\x1a\x1acommon/v1/pagination.proto\x1a\x14common/v1/uuid.proto\x1a\x15rag/v1/resource.proto"\x7f\n\x15CreateResourceRequest\x12\x12\n\x04name\x18\x01 \x01(\tR\x04name\x12(\n\x04type\x18\x02 \x01(\x0e2\x14.rag.v1.ResourceTypeR\x04type\x12(\n\x04data\x18\x03 \x01(\x0b2\x14.rag.v1.ResourceDataR\x04data"\x18\n\x16CreateResourceResponse"8\n\x15DeleteResourceRequest\x12\x1f\n\x02id\x18\x01 \x03(\x0b2\x0f.common.v1.UUIDR\x02id"\x18\n\x16DeleteResourceResponse"\xdb\x01\n\x13ListResourceRequest\x12:\n\npagination\x18\x01 \x01(\x0b2\x15.common.v1.PaginationH\x00R\npagination\x88\x01\x01\x12\x1f\n\x02id\x18\x02 \x03(\x0b2\x0f.common.v1.UUIDR\x02id\x12\x17\n\x04name\x18\x03 \x01(\tH\x01R\x04name\x88\x01\x01\x12-\n\x04type\x18\x04 \x01(\x0e2\x14.rag.v1.ResourceTypeH\x02R\x04type\x88\x01\x01B\r\n\x0b_paginationB\x07\n\x05_nameB\x07\n\x05_type"R\n\x14ListResourceResponse\x12\x14\n\x05count\x18\x01 \x01(\x03R\x05count\x12$\n\x04data\x18\x02 \x03(\x0b2\x10.rag.v1.ResourceR\x04data"v\n\x15UpdateResourceRequest\x12\x1f\n\x02id\x18\x01 \x01(\x0b2\x0f.common.v1.UUIDR\x02id\x12\x12\n\x04name\x18\x02 \x01(\tR\x04name\x12(\n\x04data\x18\x03 \x01(\x0b2\x14.rag.v1.ResourceDataR\x04data"\x18\n\x16UpdateResourceResponse2\xcf\x02\n\x0fResourceService\x12O\n\x0eCreateResource\x12\x1d.rag.v1.CreateResourceRequest\x1a\x1e.rag.v1.CreateResourceResponse\x12O\n\x0eDeleteResource\x12\x1d.rag.v1.DeleteResourceRequest\x1a\x1e.rag.v1.DeleteResourceResponse\x12I\n\x0cListResource\x12\x1b.rag.v1.ListResourceRequest\x1a\x1c.rag.v1.ListResourceResponse\x12O\n\x0eUpdateResource\x12\x1d.rag.v1.UpdateResourceRequest\x1a\x1e.rag.v1.UpdateResourceResponseB[\n\ncom.rag.v1B\x14ResourceServiceProtoP\x01\xa2\x02\x03RXX\xaa\x02\x06Rag.V1\xca\x02\x06Rag\\V1\xe2\x02\x12Rag\\V1\\GPBMetadata\xea\x02\x07Rag::V1b\x06proto3',
     [
         pagination_pb.desc(),
         uuid_pb.desc(),

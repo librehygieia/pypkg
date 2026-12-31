@@ -34,12 +34,16 @@ class DeleteResourceResponse(_message.Message):
     def __init__(self) -> None: ...
 
 class ListResourceRequest(_message.Message):
-    __slots__ = ("pagination", "id")
+    __slots__ = ("pagination", "id", "name", "type")
     PAGINATION_FIELD_NUMBER: _ClassVar[int]
     ID_FIELD_NUMBER: _ClassVar[int]
+    NAME_FIELD_NUMBER: _ClassVar[int]
+    TYPE_FIELD_NUMBER: _ClassVar[int]
     pagination: _pagination_pb2.Pagination
     id: _containers.RepeatedCompositeFieldContainer[_uuid_pb2.UUID]
-    def __init__(self, pagination: _Optional[_Union[_pagination_pb2.Pagination, _Mapping]] = ..., id: _Optional[_Iterable[_Union[_uuid_pb2.UUID, _Mapping]]] = ...) -> None: ...
+    name: str
+    type: _resource_pb2.ResourceType
+    def __init__(self, pagination: _Optional[_Union[_pagination_pb2.Pagination, _Mapping]] = ..., id: _Optional[_Iterable[_Union[_uuid_pb2.UUID, _Mapping]]] = ..., name: _Optional[str] = ..., type: _Optional[_Union[_resource_pb2.ResourceType, str]] = ...) -> None: ...
 
 class ListResourceResponse(_message.Message):
     __slots__ = ("count", "data")

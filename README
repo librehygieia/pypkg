@@ -3,6 +3,16 @@ LibreHygieia - pypkg
 
 This repository contains protocol buffer generated files for Python.
 
+Keep requirements.txt up-to-date
+================================
+Run the command below to scan dependencies.
+    pipreqs ./src --force --savepath ./requirements.txt
+
+If you don't have pipreqs, you should create a virtual environment and install the pipreqs.
+    python -m venv .venv
+    source .venv/bin/activate
+    pip install pipreqs
+
 License
 =======
 

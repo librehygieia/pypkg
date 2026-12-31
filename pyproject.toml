@@ -13,3 +13,6 @@ source = "uv-dynamic-versioning"
 [tool.uv-dynamic-versioning]
 format = "0.0.0+{commit}"
 strict = false
+
+[tool.hatch.build.targets.wheel]
+packages = ["access", "authn", "authz", "common", "rag", "user"]
